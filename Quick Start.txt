@@ -1,5 +1,5 @@
 # Clone repository
-git clone https://github.com/yourusername/ai-video-image-editor.git
+git clone https://github.com/NadiWarnadi/ai-editor.git
 cd ai-video-image-editor
 
 # Backend setup
@@ -15,3 +15,9 @@ npm run build
 
 # Run with Docker (recommended)
 docker-compose up -d
+
+# Single command deployment
+docker-compose -f deployment/docker-compose.yml up -d
+
+# For production with SSL
+bash deployment/scripts/deploy-prod.sh

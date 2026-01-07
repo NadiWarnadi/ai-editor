@@ -1,0 +1,9 @@
+Example API Callsimport requests
+
+# Upload image for processing
+files = {'file': open('image.jpg', 'rb')}
+response = requests.post(
+    'http://localhost:8000/api/v1/process/image',
+    files=files,
+    data={'operation': 'background_removal'}
+)
