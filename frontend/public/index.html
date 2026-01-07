@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video & Image Editor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Editor</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#upload">Upload</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">AI-Powered Video & Image Editor</h1>
+                <p class="hero-subtitle">Professional media processing with artificial intelligence. Remove backgrounds, enhance quality, add effects, and more!</p>
+                <div class="hero-buttons">
+                    <a href="#upload" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Try Now
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-photo-video"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload" class="upload-section">
+        <div class="section-container">
+            <h2 class="section-title">Upload & Process</h2>
+            <p class="section-subtitle">Upload your images or videos and apply AI-powered transformations</p>
+            
+            <div class="upload-container">
+                <!-- File Upload -->
+                <div class="upload-card">
+                    <div class="upload-area" id="dropArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Drag & Drop Files</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="fileInput" multiple accept="image/*,video/*">
+                        <div class="file-types">
+                            <span class="file-type">JPG, PNG</span>
+                            <span class="file-type">MP4, MOV</span>
+                            <span class="file-type">Up to 500MB</span>
+                        </div>
+                    </div>
+                    
+                    <!-- File Preview -->
+                    <div id="filePreview" class="file-preview"></div>
+                    
+                    <!-- Processing Options -->
+                    <div class="processing-options">
+                        <h4>Processing Options</h4>
+                        <div class="options-grid">
+                            <div class="option-card" data-operation="remove_background">
+                                <i class="fas fa-cut"></i>
+                                <span>Remove Background</span>
+                            </div>
+                            <div class="option-card" data-operation="enhance_quality">
+                                <i class="fas fa-star"></i>
+                                <span>Enhance Quality</span>
+                            </div>
+                            <div class="option-card" data-operation="style_transfer">
+                                <i class="fas fa-palette"></i>
+                                <span>Style Transfer</span>
+                            </div>
+                            <div class="option-card" data-operation="compress">
+                                <i class="fas fa-compress"></i>
+                                <span>Compress</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Process Button -->
+                    <button id="processBtn" class="process-btn" disabled>
+                        <i class="fas fa-magic"></i> Process with AI
+                    </button>
+                    
+                    <!-- Progress Bar -->
+                    <div id="progressContainer" class="progress-container" style="display: none;">
+                        <div class="progress-header">
+                            <span>Processing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div id="progressMessage" class="progress-message"></div>
+                    </div>
+                    
+                    <!-- Result -->
+                    <div id="resultContainer" class="result-container" style="display: none;">
+                        <h4>Processing Complete!</h4>
+                        <div id="resultPreview"></div>
+                        <div class="result-actions">
+                            <a id="downloadBtn" class="download-btn" download>
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                            <button id="processAgainBtn" class="secondary-btn">
+                                <i class="fas fa-redo"></i> Process Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- API Info -->
+                <div class="api-info">
+                    <h4><i class="fas fa-code"></i> API Access</h4>
+                    <p>You can also use our REST API for automated processing:</p>
+                    <div class="code-block">
+                        <pre><code>POST /api/v1/upload
+Content-Type: multipart/form-data
+
+# Response
+{
+  "task_id": "uuid",
+  "download_url": "/api/v1/download/{filename}"
+}</code></pre>
+                    </div>
+                    <a href="/api/docs" target="_blank" class="api-link">
+                        <i class="fas fa-external-link-alt"></i> View API Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <h2 class="section-title">Powerful AI Features</h2>
+            <p class="section-subtitle">Cutting-edge AI technology for all your media needs</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon bg-purple">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Background Removal</h3>
+                    <p>Automatically remove backgrounds from images with AI precision. Perfect for product photos, portraits, and more.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon bg-blue">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Quality Enhancement</h3>
+                    <p>Improve image resolution, reduce noise, and enhance colors automatically using advanced AI models.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon bg-green">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Style Transfer</h3>
+                    <p>Apply artistic styles to your images. Turn photos into paintings with various artistic filters.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon bg-orange">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Video Processing</h3>
+                    <p>Compress videos, stabilize shaky footage, and generate automatic subtitles with AI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>AI Editor</h3>
+                <p>Professional AI-powered media processing platform. Open source and ready to deploy.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#upload">Upload</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="/api/docs">API Docs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">GitHub Repository</a></li>
+                    <li><a href="#">Docker Images</a></li>
+                    <li><a href="#">API Reference</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Video & Image Editor. All rights reserved. | Open Source MIT License</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
